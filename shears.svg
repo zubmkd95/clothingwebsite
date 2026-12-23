@@ -1,0 +1,33 @@
+<svg class="shears" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1536 1024" focusable="false" aria-hidden="true">
+ <defs>
+   <image id="tailor-tool" href="media/shears.webp" width="1536" height="1024" preserveAspectRatio="xMidYMid meet"/>
+   <clipPath id="movable-handle">
+     <path d="M0 0H698L664 465 606 520 570 544 523 502 432 473 320 460 312 511 275 520 263 520 200 491H0Z"/>
+   </clipPath>
+   <clipPath id="movable-steel">
+     <path d="M612 537L716 496 816 537 943 532 1536 531 1536 798 841 765 721 615 645 603Z"/>
+   </clipPath>
+   <clipPath id="face-handle">
+     <path d="M0 522H279L320 512 395 505 499 519 570 544 660 463 740 421 780 592 737 612 590 643 590 900H0Z"/>
+   </clipPath>
+   <clipPath id="face-steel">
+     <path d="M570 545L666 456 745 231 1536 215 1536 521 946 533 825 551 790 583 760 603 605 609Z"/>
+   </clipPath>
+   <clipPath id="brass-rivet"><circle cx="733" cy="536" r="53"/></clipPath>
+   <linearGradient id="hinge-steel" x2="0" y2="1">
+     <stop stop-color="#655548"/><stop offset=".14" stop-color="#b5a496"/>
+     <stop offset=".26" stop-color="#5a524a"/><stop offset=".75" stop-color="#352b23"/>
+     <stop offset="1" stop-color="#1b130e"/>
+   </linearGradient>
+ </defs>
+ <g class="blade-lower">
+   <path d="M552 481 Q637 421 731 480 L775 579 649 587 Q595 541 552 481Z" fill="url(#hinge-steel)"/>
+   <g transform="rotate(10.25 733 536)"><use href="#tailor-tool" clip-path="url(#movable-handle)"/></g>
+   <use href="#tailor-tool" clip-path="url(#movable-steel)"/>
+ </g>
+ <g class="blade-upper">
+   <g transform="rotate(-11.35 733 536)"><use href="#tailor-tool" clip-path="url(#face-handle)"/></g>
+   <use href="#tailor-tool" clip-path="url(#face-steel)"/>
+ </g>
+ <use href="#tailor-tool" clip-path="url(#brass-rivet)"/>
+</svg>

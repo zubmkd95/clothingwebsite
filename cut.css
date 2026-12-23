@@ -1,0 +1,65 @@
+body:not(.fitting) .wardrobe,body.fitting .story-site{display:none}
+.try-clothes{display:inline-flex;min-height:48px;align-items:center;gap:1.1rem;margin:clamp(1.2rem,3.6svh,2.7rem) 0 0 .3vw;padding:.65rem 1.15rem;border:1px solid #fff2d9b3;color:var(--milk);background:#160c0644;font-size:1rem;line-height:1.2}
+.try-clothes svg{transition:transform .3s}
+.try-clothes:hover,.try-clothes:focus-visible{color:var(--ink);background:var(--milk);text-shadow:none}
+.try-clothes:hover svg{transform:translateX(3px)}
+.introduction{max-width:73rem;position:relative}
+.introduction p:first-child{max-width:17.3em;font-size:clamp(2.35rem,4.75vw,5.2rem);line-height:1.06;margin:0 auto;text-wrap:balance}
+.introduction p+p{max-width:36em;font:400 clamp(1.04rem,1.4vw,1.32rem)/1.58 var(--sans);margin:clamp(1.7rem,4svh,2.5rem) auto 0;letter-spacing:0;text-wrap:balance}
+.introduction p+p em{font:italic 500 1.3em/1 var(--serif)}
+#cloth:focus{outline:none}
+@media(max-aspect-ratio:4/5){
+ .opening{margin-bottom:clamp(1.2rem,4svh,3.75rem)}
+ .opening h1{font-size:calc(min(29vw,15.5svh) * var(--fit))}
+ .try-clothes{font-size:.95rem;padding:.68rem 1rem;min-height:46px;margin-top:clamp(.9rem,2.6svh,1.6rem)}
+ .hero-art:after{background:linear-gradient(180deg,#100a0580,transparent 22%,transparent 42%,#110905b0 67%,#0f0905c9),linear-gradient(50deg,#0d070396,transparent 56%)}
+ .introduction{padding-inline:0}
+ .introduction p:first-child{font-size:clamp(2rem,8.6vw,3.75rem);line-height:1.09}
+}
+@media(max-height:655px) and (orientation:portrait){
+ .hero{padding-bottom:1rem}
+ .opening{margin-bottom:1rem}
+ .opening h1{font-size:calc(min(25vw,13.3svh) * var(--fit))}
+ .byline{font-size:1.4rem;margin-top:.35rem}
+ .try-clothes{margin-top:.85rem;min-height:44px}
+}
+@media(max-width:510px){
+ .start{line-height:1.3;gap:.6rem}
+ .start span span{display:block}
+ .play svg{display:none}
+ .film-controls{gap:.66rem}
+ .hero-foot{gap:.48rem}
+}
+@media(max-width:365px){
+ .play>span:first-child{max-width:4.8em;text-align:left;line-height:1.23}
+ .film-controls{gap:.5rem}
+}
+@media(max-height:510px) and (orientation:landscape){
+ .try-clothes{margin-top:.75rem;min-height:44px;font-size:.9rem;padding-block:.43rem}
+ .hero{min-height:max(100svh,19.8rem)}
+ .opening h1{font-size:calc(21vh * var(--fit))}
+}
+.passage{--frame:max(32rem,100svh);--run:clamp(620px,128svh,1450px)}
+@media(max-height:510px) and (orientation:landscape){.passage{--frame:max(19.8rem,100svh);--run:clamp(450px,130svh,740px)}}
+.passage.stitched{height:calc(var(--frame) + var(--run));z-index:2;position:relative;pointer-events:none}
+.stitched .cut-stage{position:sticky;top:0;overflow:hidden;isolation:isolate;height:var(--frame)}
+.stitched .hero{height:100%;min-height:0;pointer-events:auto}
+.stitched .hero[inert]{pointer-events:none}
+.stitched + #story{margin-top:calc(-1 * var(--frame-from-cut))}
+.stitched + #story .cloth{padding-top:0}
+.stitched + #story .introduction{display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:86svh;padding-block:clamp(3.75rem,10svh,9rem)}
+.stitched .mast,.stitched .opening,.stitched .hero-foot{opacity:var(--words,1)}
+.stitched .remnant,.cut-tools{position:absolute;inset:0;pointer-events:none;isolation:isolate}
+.remnant .hero-art canvas{position:absolute;top:0;right:0;object-fit:cover;width:min(86%,165svh);height:100%;object-position:56% 18%;mask-image:linear-gradient(to right,transparent,black 35%)}
+@media(max-aspect-ratio:4/5){.remnant .hero-art canvas{width:100%;mask-image:none;object-position:50% 30%}}
+@media(min-aspect-ratio:801/1000) and (max-aspect-ratio:1/1){.remnant .hero-art canvas{width:100%;mask-image:none;object-position:59% 30%}}
+.stitched .hero::after,.stitched .remnant::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:var(--grain);background-size:825px auto;mix-blend-mode:soft-light;opacity:var(--weft,0)}
+.cut-edge{position:absolute;inset:0;overflow:visible}
+.edge-shadow{stroke:#2a0f0150;stroke-width:5;filter:blur(4px)}
+.fringe{stroke:#c88e60;stroke-width:1.4}
+.cotton{stroke:#fff4d7;stroke-width:.96;stroke-linecap:round}
+.shears{width:clamp(168px,27.4svh,270px);height:auto;max-width:none;position:absolute;top:0;left:0;overflow:visible;transform-origin:0 0;filter:drop-shadow(0 1px 2px #1e1109a6) drop-shadow(0 8px 7px #15070070)}
+@media (prefers-reduced-motion:reduce){
+ .cut-tools,.remnant{display:none}
+ .try-clothes:hover svg{transform:none}
+}

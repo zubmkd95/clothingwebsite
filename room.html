@@ -1,0 +1,63 @@
+<main id="try-on" class="wardrobe" aria-labelledby="room-title">
+  <div class="room-nav">
+    <div>{{name}} <span><i>by</i> {{designer}}</span></div>
+    <a href="#top"><svg width="24" height="16" viewBox="0 0 24 16" aria-hidden="true"><path d="M8 1 1 8l7 7M1 8h23" fill="none" stroke="currentColor" stroke-width="1.25"/></svg>Back to story</a>
+  </div>
+  <div class="room-layout">
+    <div class="room-heading">
+      <h1 id="room-title" tabindex="-1">The <em>fitting room</em></h1>
+      <p>Choose a <i>kamiz</i>, a long tunic, to see how it might look on you.</p>
+    </div>
+    <div class="room-fallback">
+      <p>{{conceptLabel}}Open this file in a browser with JavaScript enabled to choose a garment and preview your own photo.</p>
+      <div>{{roomFallback}}</div>
+    </div>
+    <figure class="room-portrait" id="room-portrait">
+      <div class="room-print">
+        <img id="room-image" alt="" decoding="async">
+        <div class="room-progress" id="room-progress" hidden>
+          <progress aria-label="Creating your try-on"></progress>
+          <span>Creating your try-on…</span>
+        </div>
+      </div>
+      <figcaption>
+        <span id="room-caption" aria-live="polite"></span>
+        <div id="room-views" role="group" aria-label="Compare views" hidden>
+          <button data-room-view="item">Garment</button>
+          <button data-room-view="original">Your photo</button>
+          <button data-room-view="result" hidden>Try-on</button>
+        </div>
+      </figcaption>
+    </figure>
+    <div class="room-tools">
+      <div id="room-pieces" role="group" aria-label="Choose a garment"></div>
+      <p class="room-note">{{conceptLabel}}A try-on gives an impression of the style and can’t tell you your size.</p>
+      <div class="room-studio">
+        <div class="room-actions">
+          <input id="room-file" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+          <button id="room-add" aria-describedby="room-guide">
+            <svg width="21" height="21" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 15V2m-6 6 6-6 6 6M3 13v6h16v-6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            <span>Choose your photo</span>
+          </button>
+          <button id="room-remove" hidden>Remove</button>
+        </div>
+        <p id="room-guide" class="room-note">Use a clear, full-length photo of yourself, facing the camera. Choose a JPG, PNG or WebP.</p>
+        <p id="room-service" role="status">AI try-on isn’t connected. You can explore the pieces and preview your photo on this device.</p>
+        <div id="room-ready" hidden>
+          <label for="room-consent">
+            <input id="room-consent" type="checkbox" autocomplete="off">
+            <span>I agree to send my photo and chosen garment to FASHN to create this AI try-on.</span>
+          </label>
+          <p class="room-note">FASHN deletes the temporary input after processing, with a one-day cleanup limit. It makes the result available for one hour and retains request details. <a href="https://docs.fashn.ai/api-overview/data-retention-privacy" target="_blank" rel="noopener noreferrer">Photo privacy</a></p>
+          <button id="room-make" disabled>Try it on</button>
+        </div>
+        <p id="room-status" role="status"></p>
+        <p id="room-alert" role="alert"></p>
+        <a id="room-save" download hidden>Download your try-on
+          <svg width="20" height="20" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 2v12m-5-5 5 5 5-5M3 14v5h16v-5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</main>
+<script type="application/json" id="collection">{{collection}}</script>

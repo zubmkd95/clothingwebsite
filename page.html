@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en" style="--fit:{{nameSize}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>{{title}}</title>
+  <meta name="description" content="{{description}}">
+  {{robots}}
+  <meta name="theme-color" content="#1c160e">
+  <link rel="canonical" href="{{siteUrl}}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{name}}">
+  <meta property="og:title" content="{{title}}">
+  <meta property="og:description" content="{{description}}">
+  <meta property="og:url" content="{{siteUrl}}">
+  <meta property="og:image" content="{{shareImage}}">
+  <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A weaver at a loom, an illustration for {{name}}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{title}}">
+  <meta name="twitter:description" content="{{description}}">
+  <meta name="twitter:image" content="{{shareImage}}">
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&amp;family=Noto+Serif+Bengali:wght@500&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <style>{{css}}</style>
+</head>
+<body>
+<div class="textile" aria-hidden="true">
+  <img alt="" src="media/linen.webp" width="1180" height="787" decoding="async" fetchpriority="low">
+  <canvas id="weave"></canvas>
+</div>
+<div class="story-site">
+<a href="#cloth" class="skip">Skip to the story</a>
+<div class="passage" id="top">
+<div class="cut-stage">
+<header class="hero">
+  <div class="hero-art" aria-hidden="true">
+    <picture>
+      <source media="(max-aspect-ratio: 4/5)" srcset="media/start-tall.webp">
+      <img src="media/start.webp" fetchpriority="high" width="1620" height="1080" alt="">
+    </picture>
+    <video id="background-film" autoplay muted playsinline loop preload="none" disablepictureinpicture tabindex="-1" data-wide="{{film}}" data-tall="{{portraitFilm}}"></video>
+  </div>
+  <div class="mast">
+    <a class="word" href="#top" lang="bn" aria-label="{{name}}">{{scriptName}}</a>
+    <nav aria-label="Story"><a href="#cloth">The cloth</a><a href="#designer">The designer</a><a href="#piece">The piece</a><a href="#follow">Follow</a></nav>
+    <button type="button" class="menu-trigger" data-open="menu" aria-haspopup="dialog">Menu<span aria-hidden="true"></span></button>
+  </div>
+  <div class="opening">
+    <h1>{{name}}</h1>
+    <p class="byline"><span class="thread" aria-hidden="true"></span><span><i>by</i> {{designer}}</span></p>
+    <a href="#try-on" class="try-clothes" aria-label="Try the clothes">Try the clothes
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 9h14M10 3l6 6-6 6"/></svg>
+    </a>
+  </div>
+  <div class="hero-foot">
+    <a href="#cloth" class="start"><svg viewBox="0 0 18 30" width="18" height="30" aria-hidden="true"><path d="M9 0v28m-7-7 7 7 7-7"/></svg><span>Scroll down to <span>follow the cloth</span></span></a>
+    <div class="film-controls">
+      <button class="loop-toggle" aria-label="Play background film" aria-controls="background-film" hidden>
+        <svg class="ring" width="52" height="52" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24.5" pathLength="100"/></svg>
+        <svg class="play-icon" viewBox="0 0 18 18" width="18" height="18" aria-hidden="true"><path d="M4 2 15.5 9 4 16Z"/></svg>
+        <svg class="pause-icon" viewBox="0 0 18 18" width="18" height="18" aria-hidden="true"><path d="M4 2h3.2v14H4zM11 2h3.2v14H11z"/></svg>
+      </button>
+      <button class="play" data-open="film" aria-label="Open the full film" aria-haspopup="dialog">
+        <span>{{filmLabel}}</span><span class="dur">{{duration}}</span>
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 6V1h5m4 0h5v5M1 10v5h5m4 0h5v-5" stroke="currentColor" stroke-width="1.3" fill="none"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="remnant" aria-hidden="true" hidden><div class="hero-art"><canvas></canvas></div></div>
+<div class="cut-tools" aria-hidden="true" hidden>
+  <svg class="cut-edge" width="100%" height="100%" fill="none">
+    <path class="edge-shadow"/><path class="fringe"/><path class="cotton"/>
+  </svg>
+  {{shears}}
+</div>
+</div>
+</div>
+<main id="story">
+  <section id="cloth" class="chapter cloth" tabindex="-1">
+    <div class="introduction">
+      <p>You may never meet the person who wove the cloth. But their work goes with you <em>every time you wear it.</em></p>
+      <p>{{designer}} gives traditional Bengali clothes a modern cut. Each piece begins with <em>handwoven cloth</em> sourced in Bangladesh.</p>
+      {{note}}
+    </div>
+    <div class="pair">
+      <div class="images">
+        <button class="view hands" data-view="hands" aria-label="Enlarge the weaving detail">
+          <img loading="lazy" width="619" height="619" src="media/hands-619.webp" alt="A weaver’s hand guiding a wooden shuttle between rows of taut thread.">
+          <span class="plus" aria-hidden="true"></span>
+        </button>
+        <button class="view swatch" data-view="cloth" aria-label="Enlarge the cloth">
+          <img loading="lazy" width="619" height="619" src="media/cloth-619.webp" alt="A fine red stripe follows a fold in the cream fabric.">
+          <span class="plus" aria-hidden="true"></span>
+        </button>
+      </div>
+      <div class="copy">
+        <h2>At the <em>loom</em></h2>
+        <p>Look closely at the red line. It starts with <i>suto</i> <span lang="bn">সুতো</span>, the Bengali word for thread.</p>
+        <p>At a handloom, a weaver guides one thread across many others. How tightly each row sits against the next changes the way the cloth feels and falls.</p>
+        <p>For {{designer}}, choosing cloth made this way is one way to help keep Bangladesh’s weaving traditions part of everyday life.</p>
+        <dl class="credits">
+          <div><dt>Weaver</dt><dd>{{credit}}</dd></div>
+          <div><dt>Place</dt><dd>{{place}}</dd></div>
+          <div><dt>Cloth</dt><dd>{{textile}}</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+  <section class="chapter studio" id="designer">
+    <div class="paper">
+      <div class="designer-copy">
+        <h2>In the<br><em>sketchbook</em></h2>
+        <p>For Shafi, fashion is a place to play with shape. A sleeve can sit close to the wrist or open wide. A line woven straight can become a curve.</p>
+        <p>Imagine a <i>kamiz</i> <span lang="bn">কামিজ</span>, a long tunic, cut with room at the elbow. Follow the stripe from the drawing to the edge of the sleeve.</p>
+        <div class="switch" role="group" aria-label="Choose a view of this design">
+          <button aria-pressed="true" data-mode="drawing">Sketch</button>
+          <button aria-pressed="false" data-mode="detail">Sleeve</button>
+          <button aria-pressed="false" data-mode="whole">Full look</button>
+        </div>
+      </div>
+      <div class="study" data-mode="drawing">
+        <figure class="sheet" data-look="drawing">
+          <img loading="lazy" src="media/drawing-760.webp" alt="A pencil study of a loose tunic with a red stripe at the edge of each sleeve." width="760" height="1140">
+        </figure>
+        <figure class="sheet" data-look="detail" aria-hidden="true">
+          <img loading="lazy" src="media/cuff-619.webp" alt="Light catches the red stripe just inside the edge of the sleeve." width="619" height="619">
+        </figure>
+        <figure class="sheet" data-look="whole" aria-hidden="true">
+          <img loading="lazy" src="media/portrait.webp" alt="The wide sleeve rises with the wearer’s arm as she waves." width="775" height="815">
+        </figure>
+        <button class="view notebook" data-view="sketch" aria-label="Open the sketchbook detail">
+          <img loading="lazy" src="media/sketch-619.webp" alt="An open sketchbook with pencil drawings of a tunic and a cuff beside a small cut of cloth." width="619" height="619"><span class="plus" aria-hidden="true"></span>
+        </button>
+      </div>
+      <p class="sr" aria-live="polite" id="view-status"></p>
+    </div>
+  </section>
+  <section id="piece" class="piece">
+    <div class="outro">
+      <h2>A little <em>wave.</em></h2>
+      <p>Someone spots a friend. An arm goes up. And there it is again, that small line of red.</p>
+    </div>
+    <figure class="wave">
+      <img loading="lazy" src="media/look-1536.webp" srcset="media/look-880.webp 880w,media/look-1536.webp 1536w" sizes="100vw" width="1536" height="1024" alt="In this imagined scene, a woman in an ivory tunic waves to a friend, lifting the red stripe into the sunlight.">
+      <video id="walk" muted playsinline preload="none" disablepictureinpicture data-src="{{closingFilm}}" aria-label="Two friends walk, laugh together and wave."></video>
+      <button class="loop-toggle walk-toggle" aria-label="Play rooftop scene" aria-controls="walk" hidden>
+        <svg class="play-icon" viewBox="0 0 18 18" width="18" height="18" aria-hidden="true"><path d="M4 2 15.5 9 4 16Z"/></svg>
+        <svg class="pause-icon" viewBox="0 0 18 18" width="18" height="18" aria-hidden="true"><path d="M4 2h3.2v14H4zM11 2h3.2v14H11z"/></svg>
+      </button>
+    </figure>
+  </section>
+</main>
+<footer id="follow">
+  <div class="end">
+    <h2>Follow <em>{{name}}</em></h2>
+    {{follow}}
+  </div>
+  <div class="colophon"><span>{{nameNote}}</span><span>By {{designer}}</span><a href="#top">Back to top</a></div>
+</footer>
+<dialog id="menu" aria-label="Navigation">
+  <div class="menu-inner">
+    <button class="close" aria-label="Close menu" data-close></button>
+    <nav aria-label="Chapters"><a href="#cloth">The cloth</a><a href="#designer">The designer</a><a href="#piece">The piece</a><a href="#follow">Follow</a></nav>
+    <p>{{nameNote}}</p>
+  </div>
+</dialog>
+<dialog id="film" class="screen" aria-label="Watch the film">
+  <div class="dialog-top"><span>{{name}} &nbsp; <i>by</i> {{designer}}</span><button class="close" aria-label="Close film" data-close></button></div>
+  <video preload="none" playsinline muted controls aria-label="From the loom to a rooftop walk" aria-describedby="synopsis">{{captions}}</video>
+  <div class="film-foot"><span>{{warning}}</span><details><summary>Film description</summary><p id="synopsis">A weaver passes a wooden shuttle and draws the beater towards her. Two friends in red and ivory walk together on a rooftop. They turn to each other and laugh. One raises her arm to wave, lifting the red stripe on her sleeve.</p></details></div>
+  <p class="video-error" hidden>The film couldn’t load. <a href="#cloth">Read the illustrated story</a></p>
+</dialog>
+<dialog class="screen" id="zoom" aria-label="Image detail">
+  <div class="dialog-top"><span>{{name}}</span><button class="close" aria-label="Close image" data-close></button></div>
+  <figure><img alt=""><figcaption></figcaption></figure>
+</dialog>
+<dialog id="about" aria-label="About the imagery">
+  <button class="close" aria-label="Close note" data-close></button>
+  <h2>About the images</h2>
+  <p>The people, clothing and sketches in this preview are AI-generated. The red stripe is an imagined way to follow the cloth. Original photographs, film and maker credits will replace these illustrations.</p>
+</dialog>
+</div>
+{{room}}
+<script>{{js}}</script>
+</body>
+</html>

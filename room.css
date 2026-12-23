@@ -1,0 +1,75 @@
+/* The link still opens the collection in a read-only preview without scripts. */
+body:not(.room-routed):has(#try-on:target) .story-site{display:none}
+body:not(.room-routed) #try-on:target{display:block;max-width:64rem;margin:auto;padding:1.5rem var(--pad)}
+body:not(.room-routed) .room-nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:2rem}
+body:not(.room-routed) .room-nav a{display:inline-flex;min-height:44px;align-items:center;gap:.5rem}
+body:not(.room-routed) #room-title{font-size:clamp(2.6rem,9vw,5rem);margin-bottom:1.2rem}
+.wardrobe:not([data-interactive]) .room-tools,.wardrobe:not([data-interactive]) .room-portrait,.wardrobe[data-interactive] .room-fallback{display:none}
+.room-fallback{grid-column:1/-1;margin-top:1rem}
+.room-fallback>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:1.6rem}
+.room-fallback figure img{width:100%}
+.room-fallback figcaption{font:italic 1.4rem/1.25 var(--serif);margin-top:.7rem}
+#room-title:focus{outline:none}
+.fitting .wardrobe{--room-line:#7058405e;--room-brown:#534538;max-width:94rem;margin:auto;padding:0 var(--pad) max(3rem,env(safe-area-inset-bottom))}
+.fitting .room-nav,.fitting .room-actions,.fitting .room-nav a,.fitting #room-save,.fitting #room-add,.fitting #room-views{display:flex;align-items:center}
+.fitting .room-nav{justify-content:space-between;padding:.9rem 0;gap:.9rem;border-bottom:1px solid var(--room-line)}
+.fitting .room-nav div{font:500 2.2rem/1 var(--serif);letter-spacing:-.055em;overflow-wrap:anywhere}
+.fitting .room-nav span{display:block;font-size:1rem;letter-spacing:-.015em;margin-top:.2rem}
+.fitting .room-nav a{font-size:.92rem;gap:.6rem;min-height:44px;flex-shrink:0}
+.fitting .room-nav a:hover,.fitting #room-remove:hover{color:var(--red)}
+.fitting .room-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:1.2rem;max-width:34rem;margin:1.8rem auto 0;align-items:start}
+.fitting .room-heading h1{font-size:clamp(2.65rem,11.65vw,4.5rem);line-height:1.04;letter-spacing:-.05em;text-wrap:balance}
+.fitting .room-heading em{color:var(--red)}
+.fitting .room-heading p{margin-top:.65rem;font-size:1rem;line-height:1.45;text-wrap:pretty}
+.fitting .room-portrait{min-width:0;scroll-margin-top:1.4rem}
+.fitting .room-print{position:relative;background:#e9dfd0;overflow:hidden;box-shadow:0 5px 16px -10px #321b0d50}
+.fitting #room-image{display:block;width:100%;height:clamp(16rem,44svh,31rem);object-fit:contain}
+.fitting .room-portrait figcaption{display:flex;flex-wrap:wrap;gap:0 1rem;align-items:center;justify-content:space-between;padding-top:.2rem}
+.fitting #room-caption{color:var(--room-brown);font:italic 500 1.22rem/1.2 var(--serif);padding-top:.5rem}
+.fitting #room-views{gap:1.1rem}
+.fitting #room-views button{font-size:.92rem;min-height:44px;position:relative}
+.fitting #room-views [aria-pressed=true]{color:var(--red)}
+.fitting #room-views [aria-pressed=true]::after{content:"";position:absolute;bottom:.34rem;left:0;right:0;height:2px;background:currentColor}
+.fitting #room-pieces{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.fitting #room-pieces button{display:flex;align-items:center;text-align:left;gap:.8rem;border-bottom:1px solid var(--room-line);padding:0 0 .6rem;font:500 clamp(1.25rem,2vw,1.58rem)/1.03 var(--serif);letter-spacing:-.022em}
+.fitting #room-pieces img{width:34%;max-width:4.6rem;aspect-ratio:3/4;object-fit:cover;background:#e9dfd0}
+.fitting #room-pieces [aria-pressed=true]{color:var(--red);border-color:currentColor;box-shadow:0 1px currentColor}
+.fitting #room-pieces button:enabled:hover{color:var(--red)}
+.fitting .room-note,.fitting #room-service,.fitting #room-alert,.fitting #room-status,.fitting #room-ready label{color:var(--room-brown);font-size:.925rem;line-height:1.48;text-wrap:pretty}
+.fitting .room-note{margin-top:.9rem}
+.fitting .room-studio{margin-top:1.45rem}
+.fitting .room-actions{gap:1.25rem}
+.fitting #room-add,.fitting #room-save,.fitting #room-make{width:100%;min-height:52px;padding:.78rem 1rem;font-size:1rem;line-height:1.25;justify-content:center;gap:.75rem;background:var(--ink);color:var(--milk);outline-color:var(--ink)}
+.fitting #room-add:hover,.fitting #room-make,.fitting #room-save{background:var(--red)}
+.fitting #room-remove{min-height:44px;text-decoration:underline;text-underline-offset:.3em;font-size:.95rem}
+.fitting #room-service,.fitting #room-status:not(:empty),.fitting #room-alert:not(:empty){margin-top:.75rem}
+.fitting #room-service{padding-left:.85rem;border-left:2px solid var(--red);color:var(--ink)}
+.fitting #room-alert{color:#861911;font-weight:500}
+.fitting #room-ready label{display:flex;align-items:flex-start;gap:.8rem;cursor:pointer;padding:1rem 0;color:var(--ink)}
+.fitting #room-consent{accent-color:var(--red);cursor:pointer;flex-shrink:0;width:1.2rem;height:1.2rem;margin:.13rem 0 0}
+.fitting #room-ready p{margin:0 0 1rem}
+.fitting #room-ready a{text-decoration:underline;text-underline-offset:.2em}
+.fitting #room-make:enabled:hover,.fitting #room-save:hover{background:#7d1b0f}
+.fitting #room-save{margin-top:1.15rem}
+.fitting .wardrobe button:disabled{cursor:default;opacity:.62}
+.fitting .room-progress{position:absolute;bottom:1rem;left:50%;transform:translateX(-50%);min-width:max-content;background:var(--ink);color:var(--milk);padding:.85rem 1rem;display:flex;align-items:center;gap:.7rem;font-size:.9rem}
+.fitting .room-progress progress{width:3.4rem;height:.38rem;accent-color:var(--milk)}
+@media(min-width:850px){
+ .fitting .room-nav{padding:clamp(1rem,3svh,2rem) 0}
+ .fitting .room-nav div{font-size:2.8rem}
+ .fitting .room-nav span{display:inline;font-size:1.38rem;margin-left:.55rem}
+ .fitting .room-layout{grid-template-columns:minmax(0,1.1fr) minmax(21rem,1fr);grid-template-rows:auto 1fr;column-gap:clamp(2.6rem,6vw,7rem);row-gap:clamp(1.6rem,3svh,2.4rem);margin-top:clamp(2rem,5svh,4.5rem);max-width:76rem}
+ .fitting .room-heading,.fitting .room-tools{grid-column:2;max-width:31rem}
+ .fitting .room-heading{padding-top:1rem}
+ .fitting .room-heading h1{font-size:clamp(3rem,5.3vw,5rem)}
+ .fitting .room-heading p{font-size:1.1rem}
+ .fitting .room-portrait{grid-column:1;grid-row:1/3;position:sticky;top:1rem}
+ .fitting #room-image{height:clamp(28rem,min(72svh,53vw),49rem)}
+ .fitting .room-studio{margin-top:1.9rem}
+}
+@media(max-width:380px){
+ .fitting #room-pieces button{gap:.45rem;font-size:1.12rem}
+ .fitting .room-actions{gap:.8rem}
+ .fitting #room-add{font-size:.94rem;padding-inline:.6rem;gap:.45rem}
+}
+@media(prefers-reduced-motion:reduce){.fitting .room-progress progress{display:none}}
